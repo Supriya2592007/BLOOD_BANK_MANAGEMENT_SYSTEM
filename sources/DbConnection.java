@@ -1,23 +1,24 @@
 import java.sql.*;
 
 public class DbConnection {
-    public static Connection connect() {
+    public static Connection connect() throws SQLException {
+        String url = System.getenv().getOrDefault(
+                "BBMS_DB_URL", "jdbc:mysql://localhost:3306/blood_service_system");
+        String userName = System.getenv().getOrDefault("BBMS_DB_USER", "root");
+        String password = System.getenv().getOrDefault("BBMS_DB_PASSWORD", "Sai2007@))&");
+
         try {
-            // Replace 'root' and 'your_password' with your MySQL details
             Class.forName("com.mysql.cj.jdbc.Driver");
-        //get connection
-        String url,user_name,password;
-        //command to enter in cmd ---> mysql -u root -p
-        //password:password given for mysql installer
-        //Create database --> create database jdbcdb;
-       url="jdbc:mysql://localhost:3306/blood_service_system";
-        user_name="root";
-       password="Sai2007@))&";
-      Connection con = DriverManager.getConnection(url,user_name,password);
-       return con;
-        } catch (Exception e) {
-            System.out.println("Database Connection Failed: " + e.getMessage());
-            return null;
+        } catch (ClassNotFoundException e) {
+            throw new SQLException(
+                    "MySQL JDBC driver not found. Add Connector/J to the application classpath.", e);
+        }
+
+        try {
+            return DriverManager.getConnection(url, userName, password);
+        } catch (SQLException e) {
+            throw new SQLException(
+                    "Unable to connect to MySQL at " + url + " as " + userName + ": " + e.getMessage(), e);
         }
     }
 }

@@ -128,9 +128,4 @@ public class UserLoginFrame extends JFrame {
 
         setVisible(true);
     }
-
-
-    public static void main(String[] args) {
-        new MainWindow().setVisible(true);
-    }
 }

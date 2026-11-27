@@ -106,6 +106,6 @@ public class MainWindow extends JFrame {
 
 
     public static void main(String[] args) {
-        new MainWindow().setVisible(true);
+        SwingUtilities.invokeLater(() -> new MainWindow().setVisible(true));
     }
 }
